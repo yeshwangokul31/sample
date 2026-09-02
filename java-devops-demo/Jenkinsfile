@@ -9,7 +9,7 @@ pipeline{
         stage('build'){
             steps{
                 sh '''
-                   maven clean package -DskipTests
+                   mvn clean package -DskipTests
                    '''
             }
         }
