@@ -1,24 +1,18 @@
-# 01 - Hello World
-# The smallest possible workflow. Learn the 5 building blocks:
-#   name  -> the workflow's display name in the Actions tab
-#   on    -> the EVENT that triggers the workflow
-#   jobs  -> a workflow has one or more jobs (they run in parallel by default)
-#   runs-on -> which runner (virtual machine) the job runs on
-#   steps -> the ordered list of commands inside a job
+# 02 - Trigger: push
+# Runs EVERY TIME code is pushed to the repository (any branch).
+# This is the most common Continuous Integration trigger.
 
-name: 01 - Hello World
+name: 02 - On Push
 
-on: workflow_dispatch   # "Run workflow" button in the Actions tab (manual trigger)
+on: push   # short form: run on every push to any branch
 
 jobs:
-  say-hello:                     # <- job id (you choose this name)
-    runs-on: ubuntu-latest       # <- GitHub-hosted Linux runner
+  on-push:
+    runs-on: ubuntu-latest
     steps:
-      - name: Print a greeting
-        run: echo "Hello, GitHub Actions! 👋"
-
-      - name: Print multiple lines
+      - name: Show what triggered this run
         run: |
-          echo "This step runs several shell commands."
-          echo "Today's runner is: $RUNNER_OS"
-          echo "The repository is: $GITHUB_REPOSITORY"
+          echo "Event name : $GITHUB_EVENT_NAME"   # -> push
+          echo "Branch ref : $GITHUB_REF"          # -> refs/heads/<branch>
+          echo "Commit SHA : $GITHUB_SHA"
+          echo "Pushed by  : $GITHUB_ACTOR"
